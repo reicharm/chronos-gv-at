@@ -1,0 +1,224 @@
+{
+  "catalog": {
+    "availability": null,
+    "catalog": null,
+    "catalogueBackground": null,
+    "catalogueFavIcon": null,
+    "catalogueInterestingDatasets": null,
+    "catalogueLogo": null,
+    "catalogueProfile": null,
+    "country": null,
+    "creator": null,
+    "description": {
+      "de": "Open Commons Linz. Digitale Gemeingüter, die frei und offen zugänglich sind."
+    },
+    "has_part": null,
+    "homepage": null,
+    "id": "gga-40101",
+    "is_open_data_presence": null,
+    "is_part_of": "data-gv-at",
+    "issued": "2026-02-12T08:01:38Z",
+    "language": [
+      {
+        "id": "de",
+        "label": "German",
+        "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+      }
+    ],
+    "license": null,
+    "modified": "2026-02-12T08:01:38Z",
+    "organization_id": null,
+    "publisher": null,
+    "rights": null,
+    "spatial": null,
+    "spatial_resource": null,
+    "theme_taxonomy": null,
+    "title": {
+      "de": "Stadt Linz"
+    },
+    "visualisation_data": null,
+    "visualisation_selection": null
+  },
+  "catalog_record": {
+    "issued": "2026-12-04T13:29:24Z",
+    "modified": "2026-12-04T13:44:06Z"
+  },
+  "categories": [
+    {
+      "id": "ENVI",
+      "label": {
+        "bg": "Околна среда",
+        "cs": "Životní prostředí",
+        "da": "Miljø",
+        "de": "Umwelt",
+        "el": "Περιβάλλον",
+        "en": "Environment",
+        "es": "Medio ambiente",
+        "et": "Keskkond",
+        "fi": "Ympäristö",
+        "fr": "Environnement",
+        "ga": "Comhshaol",
+        "hr": "Okoliš",
+        "hu": "Környezet",
+        "it": "Ambiente",
+        "lt": "Aplinka",
+        "lv": "Vide",
+        "mt": "Ambjent",
+        "nb": "Miljø",
+        "nl": "Milieu",
+        "nn": "Miljø",
+        "no": "Miljø",
+        "pl": "Środowisko",
+        "pt": "Ambiente",
+        "ro": "Mediu",
+        "sk": "Životné prostredie",
+        "sl": "Okolje",
+        "sv": "Miljö"
+      },
+      "resource": "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+    }
+  ],
+  "contact_point": [
+    {
+      "email": "mailto:ptu.sku@mag.linz.at",
+      "name": "Stadt Linz"
+    }
+  ],
+  "country": null,
+  "description": {
+    "de": "Der Datensatz enthält zeitgestempelte meteorologische Beobachtungen, die an verschiedenen Wetterstationen und Messstandorten in der Stadt Linz, Österreich, aufgezeichnet wurden. Er umfasst Lufttemperatur, Minimal- und Maximaltemperaturen, relative Luftfeuchtigkeit, Sonneneinstrahlung und Luftdruck. Jede meteorologische Variable wird von einem entsprechenden Qualitätskennzeichen (`qf`) begleitet, das die Qualität oder Gültigkeit der aufgezeichneten Messung angibt. Das Feld `datetime` gibt den Zeitstempel der Beobachtung an. Der Datensatz ermöglicht die Analyse der meteorologischen Bedingungen sowie deren zeitlicher und räumlicher Variabilität im gesamten Messnetz.\n\nAuf die Daten in diesem Datensatz wurde keine Nachbearbeitung angewendet.\n\nBei Verwendungen dieses Datensatzes ist das folgendes Repository zu zitieren:\n\nhttp://data.europa.eu/88u/dataset/messdaten-mikroklimamessnetz-v1\n\n## Datenbeschreibung\n\n| Merkmal &emsp;&emsp; | Beschreibung &emsp;&emsp; | Einheit |\n| :--- | :--- | :--- |\n| `datetime` | Datum und Uhrzeit der Messung oder Beobachtung in UTC | |\n| `temperature` | Gemessene Lufttemperatur | °C |\n| `qfT` | Qualitätskennzeichen für die Lufttemperaturmessung |  |\n| `temperatureMin` | Minimale Lufttemperatur, die im jeweiligen Messintervall aufgezeichnet wurde | °C |\n| `qfTMin` | Qualitätskennzeichen für die Messung der minimalen Lufttemperatur |  |\n| `temperatureMax` | Maximale Lufttemperatur, die im jeweiligen Messintervall aufgezeichnet wurde | °C |\n| `qfTMax` | Qualitätskennzeichen für die Messung der maximalen Lufttemperatur |  |\n| `humidity` | Gemessene relative Luftfeuchtigkeit | % |\n| `qfH` | Qualitätskennzeichen für die Messung der relativen Luftfeuchtigkeit |  |\n| `irradiation` | Gemessene Sonneneinstrahlung | W/m² |\n| `qfI` | Qualitätskennzeichen für die Messung der Sonneneinstrahlung |  |\n| `pressure` | Gemessener atmosphärischer Luftdruck | hPa |\n| `qfP` | Qualitätskennzeichen für die Messung des Luftdrucks |  |\n\n\\\nDie meteorologischen Beobachtungen werden automatisierten Qualitätskontrolltests unterzogen, um unplausible Werte und potenziell fehlerhafte Messungen zu identifizieren.\nDas Qualitätskontrollverfahren wendet parameterspezifische Schwellenwerte für relative Luftfeuchtigkeit, Lufttemperatur, Globalstrahlung und Luftdruck an.\nQualitätsflags basieren auf automatisierten Tests; ein Flag von 3 bedeutet, dass alle Prüfungen ohne Probleme bestanden wurden, während 4 bedeutet, dass eine der Prüfungen fehlgeschlagen ist."
+  },
+  "distributions": [
+    {
+      "access_url": [
+        "https://data.linz.gv.at/katalog/geodata/mikroklimamessnetz/linz_met_data_7d.csv"
+      ],
+      "description": {
+        "de": "Messwerte der letzten 7 Tage"
+      },
+      "format": {
+        "id": "CSV",
+        "label": "CSV",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/CSV"
+      },
+      "id": "d919feb8-4c08-4e7a-874a-074e1f5446a7",
+      "issued": "2026-12-03T14:33:00Z",
+      "language": [
+        {
+          "id": "ENG",
+          "label": "Englisch",
+          "resource": "http://publications.europa.eu/resource/authority/language/ENG"
+        }
+      ],
+      "license": {
+        "resource": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+      },
+      "modified": "2026-12-03T14:33:00Z",
+      "title": {
+        "en": "Messwerte der letzten 7 Tage"
+      }
+    },
+    {
+      "access_url": [
+        "https://data.linz.gv.at/katalog/geodata/mikroklimamessnetz/Stationsmetadaten-2026-10-05.xlsx"
+      ],
+      "description": {
+        "en": "Stationsmetadaten"
+      },
+      "format": {
+        "id": "XLSX",
+        "label": "Excel XLSX",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/XLSX"
+      },
+      "id": "dfd56cff-058b-4f40-bf38-500df35c9bdf",
+      "issued": "2026-12-03T14:28:00Z",
+      "language": [
+        {
+          "id": "ENG",
+          "label": "Englisch",
+          "resource": "http://publications.europa.eu/resource/authority/language/ENG"
+        }
+      ],
+      "license": {
+        "resource": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+      },
+      "modified": "2026-12-03T14:28:00Z",
+      "title": {
+        "de": "Stationsmetadaten"
+      }
+    },
+    {
+      "access_url": [
+        "https://data.linz.gv.at/katalog/geodata/mikroklimamessnetz/linz_met_data.csv"
+      ],
+      "description": {
+        "en": "Messwerte"
+      },
+      "format": {
+        "id": "CSV",
+        "label": "CSV",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/CSV"
+      },
+      "id": "8ef795bb-dc3e-414b-bf87-af87ee31bbc5",
+      "issued": "2026-12-03T14:31:00Z",
+      "language": [
+        {
+          "id": "ENG",
+          "label": "Englisch",
+          "resource": "http://publications.europa.eu/resource/authority/language/ENG"
+        }
+      ],
+      "license": {
+        "resource": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+      },
+      "modified": "2026-12-03T14:31:00Z",
+      "title": {
+        "de": "Messwerte"
+      }
+    }
+  ],
+  "id": "messdaten-mikroklimamessnetz-v1",
+  "is_hvd": false,
+  "issued": "2026-12-03",
+  "keywords": [
+    {
+      "id": "mikroklimamessnetz",
+      "label": "Mikroklimamessnetz",
+      "language": "de"
+    },
+    {
+      "id": "klima",
+      "label": "Klima",
+      "language": "de"
+    }
+  ],
+  "language": [
+    {
+      "id": "DEU",
+      "label": "Deutsch",
+      "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+    }
+  ],
+  "modified": "2026-12-03",
+  "publisher": {
+    "email": "mailto:ptu.sku@mag.linz.at",
+    "name": "Stadt Linz",
+    "type": "Agent"
+  },
+  "quality_meas": null,
+  "resource": "https://www.data.gv.at/katalog/datasets/messdaten-mikroklimamessnetz-v1",
+  "title": {
+    "de": "Messdaten Mikroklimamessnetz v1"
+  },
+  "translation_meta": {
+    "details": {
+      "de": {
+        "machine_translated": false
+      }
+    },
+    "full_available_languages": [
+      "de"
+    ],
+    "status": "unknown"
+  }
+}
