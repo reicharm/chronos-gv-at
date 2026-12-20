@@ -39,8 +39,43 @@
   },
   "catalog_record": {
     "issued": "2026-09-16T09:40:17Z",
-    "modified": "2026-09-16T09:41:03Z"
+    "modified": "2026-12-17T13:36:57Z"
   },
+  "categories": [
+    {
+      "id": "HEAL",
+      "label": {
+        "bg": "Здраве",
+        "cs": "Zdraví",
+        "da": "Sundhed",
+        "de": "Gesundheit",
+        "el": "Υγεία",
+        "en": "Health",
+        "es": "Salud",
+        "et": "Tervis",
+        "fi": "Terveys",
+        "fr": "Santé",
+        "ga": "Sláinte",
+        "hr": "Zdravlje",
+        "hu": "Egészségügy",
+        "it": "Salute",
+        "lt": "Sveikata",
+        "lv": "Veselība",
+        "mt": "Saħħa",
+        "nb": "Helse",
+        "nl": "Gezondheid",
+        "nn": "Helse",
+        "no": "Helse",
+        "pl": "Zdrowie",
+        "pt": "Saúde",
+        "ro": "Sănătate",
+        "sk": "Zdravotníctvo",
+        "sl": "Zdravje",
+        "sv": "Hälsa"
+      },
+      "resource": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+    }
+  ],
   "contact_point": [
     {
       "email": "mailto:info@impfdaten.at",
@@ -49,7 +84,8 @@
   ],
   "country": null,
   "description": {
-    "en": "Anzahl der im e-Impfpass dokumentierten Impfungen gegen COVID-19, Influenza (echte Grippe), Gürtelrose (Herpes zoster) und Pneumokokken. Dargestellt werden Impfungen gegen COVID-19 und Influenza, welche laut Dokumentation ab dem 01.09.2023 verabreicht wurden. Für Impfungen gegen Gürtelrose beginnt der Darstellungszeitraum mit 01.01.2022, bei der Impfung gegen Pneumokokken beginnt der Darstellungszeitraum mit dem 01.01.2024. Impfungen, die laut Dokumentation früher verabreicht wurden, werden im Dashboard nicht abgebildet."
+    "de": "Dieses Dashboard zeigt die Anzahl der im e-Impfpass dokumentierten Impfungen gegen COVID-19, Influenza (echte Grippe), Gürtelrose (Herpes zoster) und Pneumokokken. Dargestellt werden Impfungen gegen COVID-19 und Influenza, welche laut Dokumentation ab dem 01.09.2023 verabreicht wurden. Für Impfungen gegen Gürtelrose beginnt der Darstellungszeitraum mit 01.01.2022, bei der Impfung gegen Pneumokokken beginnt der Darstellungszeitraum mit dem 01.01.2024. Impfungen, die laut Dokumentation früher verabreicht wurden, werden im Dashboard nicht abgebildet.\nEine detaillierte Beschreibung der Datensätze sowie die Download-Links finden sich hier: https://www.impfdaten.at/opendata",
+    "en": "This dashboard displays the number of documented vaccinations against COVID-19, influenza, herpes zoster (shingles) and pneumococcus in the Austrian electronic vaccination registry (”e-Impfpass”). The dashboard displays COVID-19 and influenza vaccinations that have been administered since 01.09.2023 based on the data entry. For herpes zoster (shingles) vaccinations, the display period starts on 01.01.2022. For pneumococcal vaccinations the display period starts on 01.01.2024. The dashboard does not display any vaccinations administered prior to the respective start dates.\nA detailed description of the datasets and the download links can be found here: https://www.impfdaten.at/en/opendata"
   },
   "id": "impfdaten-dashboard",
   "is_hvd": false,
@@ -59,6 +95,66 @@
       "id": "vaccination",
       "label": "vaccination",
       "language": "en"
+    },
+    {
+      "id": "covid-19",
+      "label": "COVID-19",
+      "language": "en"
+    },
+    {
+      "id": "herpes-zoster",
+      "label": "Herpes zoster",
+      "language": "de"
+    },
+    {
+      "id": "gürtelrose",
+      "label": "Gürtelrose",
+      "language": "de"
+    },
+    {
+      "id": "herpes-zoster",
+      "label": "herpes zoster",
+      "language": "en"
+    },
+    {
+      "id": "influenza",
+      "label": "influenza",
+      "language": "en"
+    },
+    {
+      "id": "pneumococcus",
+      "label": "pneumococcus",
+      "language": "en"
+    },
+    {
+      "id": "echte-grippe",
+      "label": "echte Grippe",
+      "language": "de"
+    },
+    {
+      "id": "influenza",
+      "label": "Influenza",
+      "language": "de"
+    },
+    {
+      "id": "pneumokokken",
+      "label": "Pneumokokken",
+      "language": "de"
+    },
+    {
+      "id": "covid-19",
+      "label": "COVID-19",
+      "language": "de"
+    },
+    {
+      "id": "shingles",
+      "label": "shingles",
+      "language": "en"
+    },
+    {
+      "id": "impfung",
+      "label": "Impfung",
+      "language": "de"
     }
   ],
   "language": [
@@ -68,10 +164,10 @@
       "resource": "http://publications.europa.eu/resource/authority/language/DEU"
     }
   ],
-  "modified": "2026-05-04",
+  "modified": "2026-12-15",
   "publisher": {
     "email": "mailto:info@impfdaten.at",
-    "name": "DVSV",
+    "name": "Dachverband der Sozialversicherungsträger",
     "type": "Agent"
   },
   "quality_meas": null,
