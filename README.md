@@ -30,8 +30,10 @@ statische Seite auf **GitHub Pages**:
 
 Ein GitHub-Actions-Workflow läuft täglich und
 
-1. lädt alle Datensätze über die **Piveau Search API** von data.gv.at
-   (`/api/hub/search/search`) via Scroll-Mechanismus vollständig herunter,
+1. holt über die **Piveau Search API** von data.gv.at (`/api/hub/search/search`) eine
+   schlanke Liste aller Datensätze (`id`, Katalog, `catalog_record.modified`) und lädt
+   volle Metadaten nur für neue oder geänderte Datensätze nach (Delta-Modus; ein Volllauf
+   per sortierter Seiten oder Scroll ist manuell wählbar),
 2. legt **eine JSON-Datei pro Datensatz** ab, gruppiert in **Unterordner je Katalog**
    (deterministisches JSON mit sortierten Schlüsseln → saubere, minimale Diffs; geschrieben
    nur bei tatsächlich geändertem Inhalt),
@@ -41,6 +43,8 @@ Ein GitHub-Actions-Workflow läuft täglich und
 5. baut daraus die Daten fürs Dashboard und deployt die Seite auf GitHub Pages,
 6. committet den Tagesstand und setzt einen Datums-Tag `snapshot-YYYY-MM-DD`
    (an änderungslosen Tagen ein Keepalive-Commit, damit der Cron aktiv bleibt).
+   Scheitert der Datensatz-Abruf, werden trotzdem die Facetten gesichert und die Seite
+   aktualisiert; der Lauf wird dann rot markiert.
 
 Dadurch zeigt schon der geänderte Ordner-Teilbaum, in **welchem Katalog** sich etwas
 bewegt hat.
@@ -92,7 +96,8 @@ Verbindung zum Betreiber von data.gv.at.
 
 ## Konfiguration
 
-- `dump_data_gv_at_perfile.py`: Index-Filter, Seitengröße, Feld-Reduktion (`INCLUDES`),
+- `dump_data_gv_at_perfile.py`: Abrufmodus (`DUMP_MODE` = `delta` | `paged` | `scroll`,
+  im Workflow über „Run workflow“ wählbar), Index-Filter, Seitengröße, Feld-Reduktion (`INCLUDES`),
   Katalog-Schlüssel (`CATALOGUE_KEYS`), volatile Felder (`IGNORE_KEYS`), SSL/Proxy.
 - `build_dashboard_data.py`: `DIMS` steuert, welche Facetten als Dashboard-Dimensionen
   erscheinen – erweiterbar (z. B. `categories`, `format`) **ohne** erneute Erfassung,

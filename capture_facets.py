@@ -18,6 +18,7 @@ import gzip
 import json
 import os
 import sys
+import time
 import requests
 
 BASE   = "https://www.data.gv.at/api/hub/search/search"
@@ -53,10 +54,19 @@ def merge_labels(labels, result):
 
 
 def main():
-    r = requests.get(BASE, params=PARAMS, timeout=60, verify=VERIFY_SSL, proxies=PROXIES,
-                     headers={"User-Agent": "chronos-facets/1.0"})
-    r.raise_for_status()
-    result = r.json()["result"]
+    for attempt in range(1, 7):
+        try:
+            r = requests.get(BASE, params=PARAMS, timeout=180, verify=VERIFY_SSL,
+                             proxies=PROXIES, headers={"User-Agent": "chronos-facets/1.0"})
+            r.raise_for_status()
+            result = r.json()["result"]
+            break
+        except (requests.RequestException, ValueError, KeyError) as e:
+            if attempt == 6:
+                raise
+            wait = min(5 * 2 ** (attempt - 1), 120)
+            print(f"  ! Fehler ({e}); Retry {attempt}/6 in {wait}s", file=sys.stderr)
+            time.sleep(wait)
 
     date = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     snap = build_snapshot(result, date)

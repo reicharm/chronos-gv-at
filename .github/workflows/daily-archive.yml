@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "17 3 * * *"      # taeglich 03:17 UTC (bewusst nicht :00)
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Abrufmodus (delta = nur Aenderungen laden; paged/scroll = Volllauf, derzeit mehrere Stunden)"
+        type: choice
+        options: [delta, paged, scroll]
+        default: delta
 
 permissions:
   contents: write
@@ -17,7 +23,7 @@ concurrency:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 340
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -34,10 +40,24 @@ jobs:
         run: pip install requests
 
       - name: Dump datasets (per-file archive)
+        id: dump
+        # Scheitert der Dump (API-Stoerung), laufen Facetten, Commit und Pages
+        # trotzdem weiter; der Job wird am Ende rot markiert.
+        continue-on-error: true
+        timeout-minutes: 300
+        env:
+          DUMP_MODE: ${{ inputs.mode || 'delta' }}
+          # DUMP_PROXY: ${{ secrets.DUMP_PROXY }}
+          # REQUESTS_CA_BUNDLE: ${{ secrets.CA_BUNDLE_PATH }}
         run: python dump_data_gv_at_perfile.py
-        # env:
-        #   DUMP_PROXY: ${{ secrets.DUMP_PROXY }}
-        #   REQUESTS_CA_BUNDLE: ${{ secrets.CA_BUNDLE_PATH }}
+
+      - name: Discard partial dump
+        if: steps.dump.outcome == 'failure'
+        run: |
+          # Halbfertige Datensatz-Aenderungen verwerfen -> datasets/ bleibt konsistent
+          git checkout -- datasets
+          git clean -fdq datasets
+          echo "::warning title=CHRONOS Dump::Dump fehlgeschlagen - es werden nur die Facetten gesichert."
 
       - name: Capture facet snapshot (all facets)
         run: python capture_facets.py
@@ -47,6 +67,8 @@ jobs:
 
       - name: Commit snapshot
         id: commit
+        env:
+          DUMP_OUTCOME: ${{ steps.dump.outcome }}
         run: |
           set -euo pipefail
           git config user.name  "github-actions[bot]"
@@ -55,7 +77,10 @@ jobs:
           DATE=$(date -u +%Y-%m-%d)
           git add -A
 
-          if git diff --cached --quiet; then
+          if [ "$DUMP_OUTCOME" = "failure" ]; then
+            STATS="nur Facetten"
+            git commit --allow-empty -m "data.gv.at snapshot $DATE (nur Facetten, Dump fehlgeschlagen)"
+          elif git diff --cached --quiet; then
             STATS="+0 ~0 -0"
             git commit --allow-empty -m "data.gv.at snapshot $DATE (keine Aenderungen)"
           else
@@ -116,3 +141,9 @@ jobs:
       - name: Deploy to Pages
         id: deploy
         uses: actions/deploy-pages@v4
+
+      - name: Report dump failure
+        if: steps.dump.outcome == 'failure'
+        run: |
+          echo "::error title=CHRONOS Dump::Datensatz-Dump fehlgeschlagen (Facetten und Pages wurden aktualisiert)."
+          exit 1
