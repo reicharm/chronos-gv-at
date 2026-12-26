@@ -1,47 +1,31 @@
 {
+  "accessControlPermissions": [
+    "view"
+  ],
   "catalog": {
-    "availability": null,
-    "catalog": null,
-    "catalogueBackground": null,
-    "catalogueFavIcon": null,
-    "catalogueInterestingDatasets": null,
-    "catalogueLogo": null,
-    "catalogueProfile": null,
-    "country": null,
-    "creator": null,
     "description": {
       "de": "Das Land Vorarlberg stellt auf data.gv.at allen Interessierten Regierungs- und Verwaltungsdaten zur Verfügung. In unterschiedlichen Formaten stehen diese Daten zur freien Wiederverwendung und Weiterverwertung zur Verfügung. Die Daten werden in maschinenlesbarer, offen lizenzierter, nicht proprietärer Form dauerhaft und kostenlos zur Verfügung gestellt. Personenbezogene Daten werden dabei keine veröffentlicht.\r\nWir wünschen Ihnen viel Spaß beim Durchstöbern der Daten und freuen uns über jedes Feedback.\r\nWenn Sie neue Anwendungen entwickelt oder neue Erkenntnisse gewonnen haben, informieren Sie uns unter land@vorarlberg.at"
     },
-    "has_part": null,
-    "homepage": null,
     "id": "l8",
-    "is_open_data_presence": null,
     "is_part_of": "data-gv-at",
     "issued": "2026-02-12T08:23:26Z",
     "language": [
       {
-        "id": "de",
-        "label": "German",
+        "id": "DEU",
+        "label": "Deutsch",
         "resource": "http://publications.europa.eu/resource/authority/language/DEU"
       }
     ],
-    "license": null,
     "modified": "2026-02-12T08:23:26Z",
-    "organization_id": null,
-    "publisher": null,
-    "rights": null,
-    "spatial": null,
-    "spatial_resource": null,
-    "theme_taxonomy": null,
     "title": {
       "de": "Land Vorarlberg"
-    },
-    "visualisation_data": null,
-    "visualisation_selection": null
+    }
   },
   "catalog_record": {
+    "access_level": "public",
     "issued": "2025-12-19T08:43:50Z",
-    "modified": "2026-12-19T07:05:02Z"
+    "modified": "2026-12-26T07:03:58Z",
+    "publication_status": "published"
   },
   "categories": [
     {
@@ -86,35 +70,10 @@
       "type": "Organization"
     }
   ],
-  "country": null,
   "description": {
     "de": "Farbliche Darstellung der Jahressumme der Solarpotentials in Kwh pro Quadratmeter und Jahr, 1m Raster Datensatz abgeleitet aus dem Geländehöhenmodell der 1. Laserscanning-Aufnahme Vorarlberg 2002-04, 1m Rasterweite  3 Kanal RGB-Raster-ECW  Datenquelle: Solar_Energie_Jahr_RGB.ecw"
   },
   "distributions": [
-    {
-      "access_url": [
-        "https://vogis.cnv.at/geonetwork/srv/ger/catalog.search#/metadata/69ff18d1-4d73-4def-b639-ab252bfd61f5"
-      ],
-      "format": {
-        "id": "HTML",
-        "label": "HTML",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/HTML"
-      },
-      "id": "ee7d0d3e-0888-4939-8de4-5e2e8a788fe8",
-      "language": [
-        {
-          "id": "DEU",
-          "label": "Deutsch",
-          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
-        }
-      ],
-      "license": {
-        "resource": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "title": {
-        "de": "Metadaten-Katalog"
-      }
-    },
     {
       "access_url": [
         "https://vogis.cnv.at/cgi-bin/mapserv?map=i_solar_energie_jahr_rgb_r_wms.map&service=WMS&version=1.3.0&request=GetCapabilities&outputFormat=application/xml"
@@ -124,7 +83,8 @@
         "label": "WMS",
         "resource": "http://publications.europa.eu/resource/authority/file-type/WMS_SRVC"
       },
-      "id": "244d9351-5a42-442d-9010-6377ec9576c7",
+      "id": "72854317-770f-4876-bc86-fd807a52996d",
+      "issued": "2026-12-26T07:03:1798265038",
       "language": [
         {
           "id": "DEU",
@@ -135,16 +95,47 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:03:1798265038",
       "title": {
         "de": "WMS-GetCapabilities"
       }
+    },
+    {
+      "access_url": [
+        "https://vogis.cnv.at/geonetwork/srv/ger/catalog.search#/metadata/69ff18d1-4d73-4def-b639-ab252bfd61f5"
+      ],
+      "format": {
+        "id": "HTML",
+        "label": "HTML",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/HTML"
+      },
+      "id": "874abe16-43c4-4efa-a564-4bc33879e57d",
+      "issued": "2026-12-26T07:03:1798265038",
+      "language": [
+        {
+          "id": "DEU",
+          "label": "Deutsch",
+          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+        }
+      ],
+      "license": {
+        "resource": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "modified": "2026-12-26T07:03:1798265038",
+      "title": {
+        "de": "Metadaten-Katalog"
+      }
     }
   ],
+  "distributions.issued": null,
+  "distributions.modified": null,
   "id": "04d317da-8f08-4e76-b6e9-a9a2195a36d0",
   "identifier": [
     "04d317da-8f08-4e76-b6e9-a9a2195a36d0"
   ],
+  "index": "dataset",
   "is_hvd": false,
+  "issued": "2026-12-26T07:03:1798265038",
   "keywords": [
     {
       "id": "klima",
@@ -157,13 +148,14 @@
       "language": "de"
     }
   ],
+  "modified": "2026-12-26T07:03:1798265038",
   "publisher": {
     "name": "Land Vorarlberg",
     "type": "Organization"
   },
   "quality_meas": null,
   "resource": "https://www.data.gv.at/katalog/datasets/04d317da-8f08-4e76-b6e9-a9a2195a36d0",
-  "spatial": [],
+  "spatial_resource": [],
   "title": {
     "de": "Farbliche Darstellung der Jahressumme der Solarpotentials in Kwh pro Quadratmeter und Jahr, 1m Raster in Vorarlberg"
   },

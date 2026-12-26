@@ -1,47 +1,31 @@
 {
+  "accessControlPermissions": [
+    "view"
+  ],
   "catalog": {
-    "availability": null,
-    "catalog": null,
-    "catalogueBackground": null,
-    "catalogueFavIcon": null,
-    "catalogueInterestingDatasets": null,
-    "catalogueLogo": null,
-    "catalogueProfile": null,
-    "country": null,
-    "creator": null,
     "description": {
       "de": "Das Land Vorarlberg stellt auf data.gv.at allen Interessierten Regierungs- und Verwaltungsdaten zur Verfügung. In unterschiedlichen Formaten stehen diese Daten zur freien Wiederverwendung und Weiterverwertung zur Verfügung. Die Daten werden in maschinenlesbarer, offen lizenzierter, nicht proprietärer Form dauerhaft und kostenlos zur Verfügung gestellt. Personenbezogene Daten werden dabei keine veröffentlicht.\r\nWir wünschen Ihnen viel Spaß beim Durchstöbern der Daten und freuen uns über jedes Feedback.\r\nWenn Sie neue Anwendungen entwickelt oder neue Erkenntnisse gewonnen haben, informieren Sie uns unter land@vorarlberg.at"
     },
-    "has_part": null,
-    "homepage": null,
     "id": "l8",
-    "is_open_data_presence": null,
     "is_part_of": "data-gv-at",
     "issued": "2026-02-12T08:23:26Z",
     "language": [
       {
-        "id": "de",
-        "label": "German",
+        "id": "DEU",
+        "label": "Deutsch",
         "resource": "http://publications.europa.eu/resource/authority/language/DEU"
       }
     ],
-    "license": null,
     "modified": "2026-02-12T08:23:26Z",
-    "organization_id": null,
-    "publisher": null,
-    "rights": null,
-    "spatial": null,
-    "spatial_resource": null,
-    "theme_taxonomy": null,
     "title": {
       "de": "Land Vorarlberg"
-    },
-    "visualisation_data": null,
-    "visualisation_selection": null
+    }
   },
   "catalog_record": {
+    "access_level": "public",
     "issued": "2025-12-19T08:43:10Z",
-    "modified": "2026-12-19T07:04:11Z"
+    "modified": "2026-12-26T07:02:56Z",
+    "publication_status": "published"
   },
   "categories": [
     {
@@ -86,21 +70,21 @@
       "type": "Organization"
     }
   ],
-  "country": null,
   "description": {
     "de": "Blattnummern des 2.000er Blattschnitts als Multi-Polygon-Shapes. Beschriftung in allen Programmen möglich, die das Shape-Format unterstützen.  Datenquelle: Blattschnitt_2000_Nr.shp"
   },
   "distributions": [
     {
       "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:blattschnitt_2000_nr&outputFormat=application/json&maxFeatures=1000000"
+        "https://vogis.cnv.at/geonetwork/srv/ger/catalog.search#/metadata/bb623839-b827-42dc-96f4-f0804a8aa1f6"
       ],
       "format": {
-        "id": "JSON",
-        "label": "JSON",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/JSON"
+        "id": "HTML",
+        "label": "HTML",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/HTML"
       },
-      "id": "54b1f6f6-39c5-42ae-8800-90250b4676f6",
+      "id": "18a54edd-5dd2-4407-8b7f-7c96e39f26e1",
+      "issued": "2026-12-26T07:02:1798264976",
       "language": [
         {
           "id": "DEU",
@@ -111,104 +95,9 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264976",
       "title": {
-        "de": "JSON-Download"
-      }
-    },
-    {
-      "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:blattschnitt_2000_nr&outputFormat=shape-zip"
-      ],
-      "format": {
-        "id": "SHP",
-        "label": "Esri Shape",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/SHP"
-      },
-      "id": "6bc44731-083d-476a-95f3-bca52add0de5",
-      "language": [
-        {
-          "id": "DEU",
-          "label": "Deutsch",
-          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
-        }
-      ],
-      "license": {
-        "resource": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "title": {
-        "de": "SHP-Download"
-      }
-    },
-    {
-      "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:blattschnitt_2000_nr&outputFormat=csv"
-      ],
-      "format": {
-        "id": "CSV",
-        "label": "CSV",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/CSV"
-      },
-      "id": "6c27a16c-1e4b-4773-8393-13ba483ad34e",
-      "language": [
-        {
-          "id": "DEU",
-          "label": "Deutsch",
-          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
-        }
-      ],
-      "license": {
-        "resource": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "title": {
-        "de": "CSV-Download"
-      }
-    },
-    {
-      "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?version=1.3.0&service=WMS&request=GetMap&crs=EPSG:4326&bbox=47.14,9.52,47.59,10.13&width=1&height=1&layers=vogis:blattschnitt_2000_nr&styles=&format=application/vnd.google-earth.kml+xml"
-      ],
-      "format": {
-        "id": "KML",
-        "label": "KML",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/KML"
-      },
-      "id": "3988fcea-63b6-4f50-b133-5993d51b745d",
-      "language": [
-        {
-          "id": "DEU",
-          "label": "Deutsch",
-          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
-        }
-      ],
-      "license": {
-        "resource": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "title": {
-        "de": "KML-Download"
-      }
-    },
-    {
-      "access_url": [
-        "https://vogis.cnv.at/geoserver/vogis/blattschnitt_2000_nr/ows?service=WMS&version=1.3.0&request=GetCapabilities&outputFormat=application/xml"
-      ],
-      "format": {
-        "id": "WMS_SRVC",
-        "label": "WMS",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/WMS_SRVC"
-      },
-      "id": "84d28600-f72a-4cf2-9980-16ba7d3070af",
-      "language": [
-        {
-          "id": "DEU",
-          "label": "Deutsch",
-          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
-        }
-      ],
-      "license": {
-        "resource": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "title": {
-        "de": "WMS-GetCapabilities"
+        "de": "Metadaten-Katalog"
       }
     },
     {
@@ -220,7 +109,8 @@
         "label": "GeoPackage",
         "resource": "http://publications.europa.eu/resource/authority/file-type/GPKG"
       },
-      "id": "ac3324a4-88d1-4f9e-b2c7-7a22202953e5",
+      "id": "30efdeca-8c5d-4518-9d53-dfc8ac66f59f",
+      "issued": "2026-12-26T07:02:1798264976",
       "language": [
         {
           "id": "DEU",
@@ -231,20 +121,22 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264976",
       "title": {
         "de": "GPKG-Download"
       }
     },
     {
       "access_url": [
-        "https://vogis.cnv.at/geonetwork/srv/ger/catalog.search#/metadata/bb623839-b827-42dc-96f4-f0804a8aa1f6"
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:blattschnitt_2000_nr&outputFormat=shape-zip"
       ],
       "format": {
-        "id": "HTML",
-        "label": "HTML",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/HTML"
+        "id": "SHP",
+        "label": "Esri Shape",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/SHP"
       },
-      "id": "0955cdd4-3b3f-43c0-abce-b6a2967ae738",
+      "id": "8df23552-2741-4863-b9bc-b1d00e57b705",
+      "issued": "2026-12-26T07:02:1798264976",
       "language": [
         {
           "id": "DEU",
@@ -255,8 +147,35 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264976",
       "title": {
-        "de": "Metadaten-Katalog"
+        "de": "SHP-Download"
+      }
+    },
+    {
+      "access_url": [
+        "https://vogis.cnv.at/geoserver/vogis/blattschnitt_2000_nr/ows?service=WMS&version=1.3.0&request=GetCapabilities&outputFormat=application/xml"
+      ],
+      "format": {
+        "id": "WMS_SRVC",
+        "label": "WMS",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/WMS_SRVC"
+      },
+      "id": "3426e41a-ae35-4efd-a3ce-3c28e21ac855",
+      "issued": "2026-12-26T07:02:1798264976",
+      "language": [
+        {
+          "id": "DEU",
+          "label": "Deutsch",
+          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+        }
+      ],
+      "license": {
+        "resource": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "modified": "2026-12-26T07:02:1798264976",
+      "title": {
+        "de": "WMS-GetCapabilities"
       }
     },
     {
@@ -264,11 +183,11 @@
         "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:blattschnitt_2000_nr&outputFormat=gpkg"
       ],
       "format": {
-        "id": "WFS_SRVC",
-        "label": "WFS",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/WFS_SRVC"
+        "id": "b0cc7932ec7ec5851fb32f9fc95ad8df",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/b0cc7932ec7ec5851fb32f9fc95ad8df"
       },
-      "id": "e088632c-d612-44d0-814f-2853649f51f8",
+      "id": "73ab0757-8496-4a0a-919c-dfaec2364b0d",
+      "issued": "2026-12-26T07:02:1798264976",
       "language": [
         {
           "id": "DEU",
@@ -279,16 +198,99 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264976",
       "title": {
         "de": "WFS-GetCapabilities"
       }
+    },
+    {
+      "access_url": [
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:blattschnitt_2000_nr&outputFormat=application/json&maxFeatures=1000000"
+      ],
+      "format": {
+        "id": "JSON",
+        "label": "JSON",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/JSON"
+      },
+      "id": "4e4a66be-c917-49d4-8b63-a2d9ffb3d4cc",
+      "issued": "2026-12-26T07:02:1798264976",
+      "language": [
+        {
+          "id": "DEU",
+          "label": "Deutsch",
+          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+        }
+      ],
+      "license": {
+        "resource": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "modified": "2026-12-26T07:02:1798264976",
+      "title": {
+        "de": "JSON-Download"
+      }
+    },
+    {
+      "access_url": [
+        "https://vogis.cnv.at/geoserver/ows?version=1.3.0&service=WMS&request=GetMap&crs=EPSG:4326&bbox=47.14,9.52,47.59,10.13&width=1&height=1&layers=vogis:blattschnitt_2000_nr&styles=&format=application/vnd.google-earth.kml+xml"
+      ],
+      "format": {
+        "id": "KML",
+        "label": "KML",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/KML"
+      },
+      "id": "7653a3b9-c596-4cde-8ae1-a752e0e79518",
+      "issued": "2026-12-26T07:02:1798264976",
+      "language": [
+        {
+          "id": "DEU",
+          "label": "Deutsch",
+          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+        }
+      ],
+      "license": {
+        "resource": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "modified": "2026-12-26T07:02:1798264976",
+      "title": {
+        "de": "KML-Download"
+      }
+    },
+    {
+      "access_url": [
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:blattschnitt_2000_nr&outputFormat=csv"
+      ],
+      "format": {
+        "id": "CSV",
+        "label": "CSV",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/CSV"
+      },
+      "id": "4b3e7f23-0a21-4b6e-a7e9-2f093f810a50",
+      "issued": "2026-12-26T07:02:1798264976",
+      "language": [
+        {
+          "id": "DEU",
+          "label": "Deutsch",
+          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+        }
+      ],
+      "license": {
+        "resource": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "modified": "2026-12-26T07:02:1798264976",
+      "title": {
+        "de": "CSV-Download"
+      }
     }
   ],
+  "distributions.issued": null,
+  "distributions.modified": null,
   "id": "010455c5-1db0-4029-802f-d2aafc408664",
   "identifier": [
     "010455c5-1db0-4029-802f-d2aafc408664"
   ],
+  "index": "dataset",
   "is_hvd": false,
+  "issued": "2026-12-26T07:02:1798264976",
   "keywords": [
     {
       "id": "blattschnitte",
@@ -296,13 +298,14 @@
       "language": "de"
     }
   ],
+  "modified": "2026-12-26T07:02:1798264976",
   "publisher": {
     "name": "Land Vorarlberg",
     "type": "Organization"
   },
   "quality_meas": null,
   "resource": "https://www.data.gv.at/katalog/datasets/010455c5-1db0-4029-802f-d2aafc408664",
-  "spatial": [],
+  "spatial_resource": [],
   "title": {
     "de": "Blattnummern Blattschnitt 2.000 Vorarlberg"
   },

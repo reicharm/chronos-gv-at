@@ -1,47 +1,31 @@
 {
+  "accessControlPermissions": [
+    "view"
+  ],
   "catalog": {
-    "availability": null,
-    "catalog": null,
-    "catalogueBackground": null,
-    "catalogueFavIcon": null,
-    "catalogueInterestingDatasets": null,
-    "catalogueLogo": null,
-    "catalogueProfile": null,
-    "country": null,
-    "creator": null,
     "description": {
       "de": "Das Land Vorarlberg stellt auf data.gv.at allen Interessierten Regierungs- und Verwaltungsdaten zur Verfügung. In unterschiedlichen Formaten stehen diese Daten zur freien Wiederverwendung und Weiterverwertung zur Verfügung. Die Daten werden in maschinenlesbarer, offen lizenzierter, nicht proprietärer Form dauerhaft und kostenlos zur Verfügung gestellt. Personenbezogene Daten werden dabei keine veröffentlicht.\r\nWir wünschen Ihnen viel Spaß beim Durchstöbern der Daten und freuen uns über jedes Feedback.\r\nWenn Sie neue Anwendungen entwickelt oder neue Erkenntnisse gewonnen haben, informieren Sie uns unter land@vorarlberg.at"
     },
-    "has_part": null,
-    "homepage": null,
     "id": "l8",
-    "is_open_data_presence": null,
     "is_part_of": "data-gv-at",
     "issued": "2026-02-12T08:23:26Z",
     "language": [
       {
-        "id": "de",
-        "label": "German",
+        "id": "DEU",
+        "label": "Deutsch",
         "resource": "http://publications.europa.eu/resource/authority/language/DEU"
       }
     ],
-    "license": null,
     "modified": "2026-02-12T08:23:26Z",
-    "organization_id": null,
-    "publisher": null,
-    "rights": null,
-    "spatial": null,
-    "spatial_resource": null,
-    "theme_taxonomy": null,
     "title": {
       "de": "Land Vorarlberg"
-    },
-    "visualisation_data": null,
-    "visualisation_selection": null
+    }
   },
   "catalog_record": {
+    "access_level": "public",
     "issued": "2025-12-19T08:43:42Z",
-    "modified": "2026-12-19T07:04:03Z"
+    "modified": "2026-12-26T07:02:56Z",
+    "publication_status": "published"
   },
   "categories": [
     {
@@ -86,21 +70,21 @@
       "type": "Organization"
     }
   ],
-  "country": null,
   "description": {
     "de": "Punktshapefile mit allen bekannten Auslösepunkten (Bildhauptpunkten) der Befliegungen in Raum Vorarlberg 1900-2050  Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Typname, Länge OPERAT, Str, String, 60 FLUGDATUM, Int, Integer, 10 STREIFEN, Str, String, 20 BILD, Str, String, 20  Datenquelle: ausloesepunkte.shp"
   },
   "distributions": [
     {
       "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:ausloesepunkte&outputFormat=gpkg"
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:ausloesepunkte&outputFormat=application/json&maxFeatures=1000000"
       ],
       "format": {
-        "id": "GPKG",
-        "label": "GeoPackage",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/GPKG"
+        "id": "JSON",
+        "label": "JSON",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/JSON"
       },
-      "id": "2ad62e62-4a88-403c-bee0-a3c0efdf91cf",
+      "id": "f93602fb-6233-4b6c-b571-675bf747a31b",
+      "issued": "2026-12-26T07:02:1798264975",
       "language": [
         {
           "id": "DEU",
@@ -111,104 +95,9 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264975",
       "title": {
-        "de": "GPKG-Download"
-      }
-    },
-    {
-      "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:ausloesepunkte&outputFormat=gpkg"
-      ],
-      "format": {
-        "id": "WFS_SRVC",
-        "label": "WFS",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/WFS_SRVC"
-      },
-      "id": "89c4397c-8a9e-4733-bf29-8850456e3a4b",
-      "language": [
-        {
-          "id": "DEU",
-          "label": "Deutsch",
-          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
-        }
-      ],
-      "license": {
-        "resource": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "title": {
-        "de": "WFS-GetCapabilities"
-      }
-    },
-    {
-      "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:ausloesepunkte&outputFormat=csv"
-      ],
-      "format": {
-        "id": "CSV",
-        "label": "CSV",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/CSV"
-      },
-      "id": "976cd840-200f-4b96-9728-a148f3450371",
-      "language": [
-        {
-          "id": "DEU",
-          "label": "Deutsch",
-          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
-        }
-      ],
-      "license": {
-        "resource": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "title": {
-        "de": "CSV-Download"
-      }
-    },
-    {
-      "access_url": [
-        "https://vogis.cnv.at/geonetwork/srv/ger/catalog.search#/metadata/b23259fd-a6bd-4e25-9470-15616216eea8"
-      ],
-      "format": {
-        "id": "HTML",
-        "label": "HTML",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/HTML"
-      },
-      "id": "354b210c-1305-4b12-8b61-62ebc485428f",
-      "language": [
-        {
-          "id": "DEU",
-          "label": "Deutsch",
-          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
-        }
-      ],
-      "license": {
-        "resource": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "title": {
-        "de": "Metadaten-Katalog"
-      }
-    },
-    {
-      "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?version=1.3.0&service=WMS&request=GetMap&crs=EPSG:4326&bbox=47.14,9.52,47.59,10.13&width=1&height=1&layers=vogis:ausloesepunkte&styles=&format=application/vnd.google-earth.kml+xml"
-      ],
-      "format": {
-        "id": "KML",
-        "label": "KML",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/KML"
-      },
-      "id": "3cab7764-0c55-4ab9-a397-d61d0a914d56",
-      "language": [
-        {
-          "id": "DEU",
-          "label": "Deutsch",
-          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
-        }
-      ],
-      "license": {
-        "resource": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "title": {
-        "de": "KML-Download"
+        "de": "JSON-Download"
       }
     },
     {
@@ -220,7 +109,8 @@
         "label": "WMS",
         "resource": "http://publications.europa.eu/resource/authority/file-type/WMS_SRVC"
       },
-      "id": "0ebf7b48-7685-43bf-8557-8d13ec691037",
+      "id": "033fcc4b-0c59-4975-9ff7-0d524e9a7685",
+      "issued": "2026-12-26T07:02:1798264975",
       "language": [
         {
           "id": "DEU",
@@ -231,20 +121,22 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264975",
       "title": {
         "de": "WMS-GetCapabilities"
       }
     },
     {
       "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:ausloesepunkte&outputFormat=application/json&maxFeatures=1000000"
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:ausloesepunkte&outputFormat=gpkg"
       ],
       "format": {
-        "id": "JSON",
-        "label": "JSON",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/JSON"
+        "id": "GPKG",
+        "label": "GeoPackage",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/GPKG"
       },
-      "id": "3daa19e7-dcca-4f45-8600-e86101a1fcaa",
+      "id": "f0866301-6f48-4bf4-b3f8-9b90148b2cb6",
+      "issued": "2026-12-26T07:02:1798264975",
       "language": [
         {
           "id": "DEU",
@@ -255,8 +147,35 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264975",
       "title": {
-        "de": "JSON-Download"
+        "de": "GPKG-Download"
+      }
+    },
+    {
+      "access_url": [
+        "https://vogis.cnv.at/geonetwork/srv/ger/catalog.search#/metadata/b23259fd-a6bd-4e25-9470-15616216eea8"
+      ],
+      "format": {
+        "id": "HTML",
+        "label": "HTML",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/HTML"
+      },
+      "id": "75e61417-6d58-4c46-a60b-cdf2fe638e42",
+      "issued": "2026-12-26T07:02:1798264975",
+      "language": [
+        {
+          "id": "DEU",
+          "label": "Deutsch",
+          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+        }
+      ],
+      "license": {
+        "resource": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "modified": "2026-12-26T07:02:1798264975",
+      "title": {
+        "de": "Metadaten-Katalog"
       }
     },
     {
@@ -268,7 +187,8 @@
         "label": "Esri Shape",
         "resource": "http://publications.europa.eu/resource/authority/file-type/SHP"
       },
-      "id": "7ca337c8-b8b8-49c7-9e3f-ba8437b45573",
+      "id": "ebaa6bb6-aac9-44f9-a31d-0ca9547c1ae2",
+      "issued": "2026-12-26T07:02:1798264975",
       "language": [
         {
           "id": "DEU",
@@ -279,16 +199,98 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264975",
       "title": {
         "de": "SHP-Download"
       }
+    },
+    {
+      "access_url": [
+        "https://vogis.cnv.at/geoserver/ows?version=1.3.0&service=WMS&request=GetMap&crs=EPSG:4326&bbox=47.14,9.52,47.59,10.13&width=1&height=1&layers=vogis:ausloesepunkte&styles=&format=application/vnd.google-earth.kml+xml"
+      ],
+      "format": {
+        "id": "KML",
+        "label": "KML",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/KML"
+      },
+      "id": "448d5839-4862-4041-b8db-b325eb4f72a9",
+      "issued": "2026-12-26T07:02:1798264975",
+      "language": [
+        {
+          "id": "DEU",
+          "label": "Deutsch",
+          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+        }
+      ],
+      "license": {
+        "resource": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "modified": "2026-12-26T07:02:1798264975",
+      "title": {
+        "de": "KML-Download"
+      }
+    },
+    {
+      "access_url": [
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:ausloesepunkte&outputFormat=csv"
+      ],
+      "format": {
+        "id": "CSV",
+        "label": "CSV",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/CSV"
+      },
+      "id": "ced910da-3180-4873-bf27-d3497099d159",
+      "issued": "2026-12-26T07:02:1798264975",
+      "language": [
+        {
+          "id": "DEU",
+          "label": "Deutsch",
+          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+        }
+      ],
+      "license": {
+        "resource": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "modified": "2026-12-26T07:02:1798264975",
+      "title": {
+        "de": "CSV-Download"
+      }
+    },
+    {
+      "access_url": [
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:ausloesepunkte&outputFormat=gpkg"
+      ],
+      "format": {
+        "id": "b0cc7932ec7ec5851fb32f9fc95ad8df",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/b0cc7932ec7ec5851fb32f9fc95ad8df"
+      },
+      "id": "fb427297-69e6-4f88-a0f9-36982ee5df59",
+      "issued": "2026-12-26T07:02:1798264975",
+      "language": [
+        {
+          "id": "DEU",
+          "label": "Deutsch",
+          "resource": "http://publications.europa.eu/resource/authority/language/DEU"
+        }
+      ],
+      "license": {
+        "resource": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "modified": "2026-12-26T07:02:1798264975",
+      "title": {
+        "de": "WFS-GetCapabilities"
+      }
     }
   ],
+  "distributions.issued": null,
+  "distributions.modified": null,
   "id": "05c2bb08-c9dd-4f34-b363-a26f77a660c5",
   "identifier": [
     "05c2bb08-c9dd-4f34-b363-a26f77a660c5"
   ],
+  "index": "dataset",
   "is_hvd": false,
+  "issued": "2026-12-26T07:02:1798264975",
   "keywords": [
     {
       "id": "uebersichten",
@@ -301,13 +303,14 @@
       "language": "de"
     }
   ],
+  "modified": "2026-12-26T07:02:1798264975",
   "publisher": {
     "name": "Land Vorarlberg",
     "type": "Organization"
   },
   "quality_meas": null,
   "resource": "https://www.data.gv.at/katalog/datasets/05c2bb08-c9dd-4f34-b363-a26f77a660c5",
-  "spatial": [],
+  "spatial_resource": [],
   "title": {
     "de": "Auslösepunkte Luftbilder Vorarlberg 1900-2050"
   },

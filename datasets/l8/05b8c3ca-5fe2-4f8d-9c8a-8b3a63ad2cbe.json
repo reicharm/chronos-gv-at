@@ -1,47 +1,31 @@
 {
+  "accessControlPermissions": [
+    "view"
+  ],
   "catalog": {
-    "availability": null,
-    "catalog": null,
-    "catalogueBackground": null,
-    "catalogueFavIcon": null,
-    "catalogueInterestingDatasets": null,
-    "catalogueLogo": null,
-    "catalogueProfile": null,
-    "country": null,
-    "creator": null,
     "description": {
       "de": "Das Land Vorarlberg stellt auf data.gv.at allen Interessierten Regierungs- und Verwaltungsdaten zur Verfügung. In unterschiedlichen Formaten stehen diese Daten zur freien Wiederverwendung und Weiterverwertung zur Verfügung. Die Daten werden in maschinenlesbarer, offen lizenzierter, nicht proprietärer Form dauerhaft und kostenlos zur Verfügung gestellt. Personenbezogene Daten werden dabei keine veröffentlicht.\r\nWir wünschen Ihnen viel Spaß beim Durchstöbern der Daten und freuen uns über jedes Feedback.\r\nWenn Sie neue Anwendungen entwickelt oder neue Erkenntnisse gewonnen haben, informieren Sie uns unter land@vorarlberg.at"
     },
-    "has_part": null,
-    "homepage": null,
     "id": "l8",
-    "is_open_data_presence": null,
     "is_part_of": "data-gv-at",
     "issued": "2026-02-12T08:23:26Z",
     "language": [
       {
-        "id": "de",
-        "label": "German",
+        "id": "DEU",
+        "label": "Deutsch",
         "resource": "http://publications.europa.eu/resource/authority/language/DEU"
       }
     ],
-    "license": null,
     "modified": "2026-02-12T08:23:26Z",
-    "organization_id": null,
-    "publisher": null,
-    "rights": null,
-    "spatial": null,
-    "spatial_resource": null,
-    "theme_taxonomy": null,
     "title": {
       "de": "Land Vorarlberg"
-    },
-    "visualisation_data": null,
-    "visualisation_selection": null
+    }
   },
   "catalog_record": {
+    "access_level": "public",
     "issued": "2025-12-19T08:43:13Z",
-    "modified": "2026-12-19T07:03:54Z"
+    "modified": "2026-12-26T07:02:45Z",
+    "publication_status": "published"
   },
   "categories": [
     {
@@ -86,21 +70,21 @@
       "type": "Organization"
     }
   ],
-  "country": null,
   "description": {
     "de": "Darstellung der Wildruhezonen in Vorarlberg  Wichtige Felder und Datentypen der Attributtabelle (jene, die inhaltliche Informationen enthalten): befristet_ (string) [befristet von]  befristet1 (string) [befrsitet bis] bescheid_d (string) [Bescheiddatum) zahl (string) [Bescheidzahl] name (string) [Name der Wildruhezone]  Datenquelle: wildruhezone.shp"
   },
   "distributions": [
     {
       "access_url": [
-        "https://vogis.cnv.at/geonetwork/srv/ger/catalog.search#/metadata/76a24afa-a4c0-4992-987f-b0a01eb68b3d"
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:wildruhezone&outputFormat=shape-zip"
       ],
       "format": {
-        "id": "HTML",
-        "label": "HTML",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/HTML"
+        "id": "SHP",
+        "label": "Esri Shape",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/SHP"
       },
-      "id": "a00db1cb-2136-4b28-bc9c-cdec2f82de42",
+      "id": "16068958-d621-401c-908d-eb3de06c8d2f",
+      "issued": "2026-12-26T07:02:1798264965",
       "language": [
         {
           "id": "DEU",
@@ -111,8 +95,9 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264965",
       "title": {
-        "de": "Metadaten-Katalog"
+        "de": "SHP-Download"
       }
     },
     {
@@ -120,11 +105,11 @@
         "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:wildruhezone&outputFormat=gpkg"
       ],
       "format": {
-        "id": "WFS_SRVC",
-        "label": "WFS",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/WFS_SRVC"
+        "id": "b0cc7932ec7ec5851fb32f9fc95ad8df",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/b0cc7932ec7ec5851fb32f9fc95ad8df"
       },
-      "id": "dee05963-0eb3-4b60-b44a-d092c1c6cd2f",
+      "id": "7ef4b45c-2a9e-4f28-ace0-616e06ea9fa9",
+      "issued": "2026-12-26T07:02:1798264965",
       "language": [
         {
           "id": "DEU",
@@ -135,6 +120,7 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264965",
       "title": {
         "de": "WFS-GetCapabilities"
       }
@@ -148,7 +134,8 @@
         "label": "KML",
         "resource": "http://publications.europa.eu/resource/authority/file-type/KML"
       },
-      "id": "e288696f-f8a7-49d9-90e1-cf6583d8a22c",
+      "id": "e2e70713-9d2c-487e-9f35-01c0b5758b92",
+      "issued": "2026-12-26T07:02:1798264965",
       "language": [
         {
           "id": "DEU",
@@ -159,20 +146,22 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264965",
       "title": {
         "de": "KML-Download"
       }
     },
     {
       "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:wildruhezone&outputFormat=gpkg"
+        "https://vogis.cnv.at/geonetwork/srv/ger/catalog.search#/metadata/76a24afa-a4c0-4992-987f-b0a01eb68b3d"
       ],
       "format": {
-        "id": "GPKG",
-        "label": "GeoPackage",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/GPKG"
+        "id": "HTML",
+        "label": "HTML",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/HTML"
       },
-      "id": "282101ea-3105-44c8-ab1f-4f0de2d0d09e",
+      "id": "fe731f9a-2880-4533-98d0-0db35d731554",
+      "issued": "2026-12-26T07:02:1798264965",
       "language": [
         {
           "id": "DEU",
@@ -183,8 +172,9 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264965",
       "title": {
-        "de": "GPKG-Download"
+        "de": "Metadaten-Katalog"
       }
     },
     {
@@ -196,7 +186,8 @@
         "label": "CSV",
         "resource": "http://publications.europa.eu/resource/authority/file-type/CSV"
       },
-      "id": "667d9dd3-117d-4803-bb8b-9af065a0cab7",
+      "id": "530f0db6-7013-4331-bc64-2890c8cb5e4a",
+      "issued": "2026-12-26T07:02:1798264965",
       "language": [
         {
           "id": "DEU",
@@ -207,20 +198,22 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264965",
       "title": {
         "de": "CSV-Download"
       }
     },
     {
       "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:wildruhezone&outputFormat=shape-zip"
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:wildruhezone&outputFormat=gpkg"
       ],
       "format": {
-        "id": "SHP",
-        "label": "Esri Shape",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/SHP"
+        "id": "GPKG",
+        "label": "GeoPackage",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/GPKG"
       },
-      "id": "21775600-3fa3-4b53-890d-0699e3cc1df9",
+      "id": "c28df099-9ec8-4743-9679-f5c3c595aeb3",
+      "issued": "2026-12-26T07:02:1798264965",
       "language": [
         {
           "id": "DEU",
@@ -231,8 +224,9 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264965",
       "title": {
-        "de": "SHP-Download"
+        "de": "GPKG-Download"
       }
     },
     {
@@ -244,7 +238,8 @@
         "label": "WMS",
         "resource": "http://publications.europa.eu/resource/authority/file-type/WMS_SRVC"
       },
-      "id": "215fc0ee-0b90-47f4-81f1-051e6c367967",
+      "id": "4c826700-ced9-43ec-a490-19dbb0c5d331",
+      "issued": "2026-12-26T07:02:1798264965",
       "language": [
         {
           "id": "DEU",
@@ -255,6 +250,7 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264965",
       "title": {
         "de": "WMS-GetCapabilities"
       }
@@ -268,7 +264,8 @@
         "label": "JSON",
         "resource": "http://publications.europa.eu/resource/authority/file-type/JSON"
       },
-      "id": "d47c9af9-1955-4fb2-b4d9-26f53030f2f1",
+      "id": "587af755-2521-4f78-8642-a8322f1a7fae",
+      "issued": "2026-12-26T07:02:1798264965",
       "language": [
         {
           "id": "DEU",
@@ -279,16 +276,21 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:02:1798264965",
       "title": {
         "de": "JSON-Download"
       }
     }
   ],
+  "distributions.issued": null,
+  "distributions.modified": null,
   "id": "05b8c3ca-5fe2-4f8d-9c8a-8b3a63ad2cbe",
   "identifier": [
     "05b8c3ca-5fe2-4f8d-9c8a-8b3a63ad2cbe"
   ],
+  "index": "dataset",
   "is_hvd": false,
+  "issued": "2026-12-26T07:02:1798264965",
   "keywords": [
     {
       "id": "jagd",
@@ -301,13 +303,14 @@
       "language": "de"
     }
   ],
+  "modified": "2026-12-26T07:02:1798264965",
   "publisher": {
     "name": "Land Vorarlberg",
     "type": "Organization"
   },
   "quality_meas": null,
   "resource": "https://www.data.gv.at/katalog/datasets/05b8c3ca-5fe2-4f8d-9c8a-8b3a63ad2cbe",
-  "spatial": [],
+  "spatial_resource": [],
   "title": {
     "de": "Wildruhezonen Vorarlberg"
   },

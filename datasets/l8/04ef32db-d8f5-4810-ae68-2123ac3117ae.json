@@ -1,47 +1,31 @@
 {
+  "accessControlPermissions": [
+    "view"
+  ],
   "catalog": {
-    "availability": null,
-    "catalog": null,
-    "catalogueBackground": null,
-    "catalogueFavIcon": null,
-    "catalogueInterestingDatasets": null,
-    "catalogueLogo": null,
-    "catalogueProfile": null,
-    "country": null,
-    "creator": null,
     "description": {
       "de": "Das Land Vorarlberg stellt auf data.gv.at allen Interessierten Regierungs- und Verwaltungsdaten zur Verfügung. In unterschiedlichen Formaten stehen diese Daten zur freien Wiederverwendung und Weiterverwertung zur Verfügung. Die Daten werden in maschinenlesbarer, offen lizenzierter, nicht proprietärer Form dauerhaft und kostenlos zur Verfügung gestellt. Personenbezogene Daten werden dabei keine veröffentlicht.\r\nWir wünschen Ihnen viel Spaß beim Durchstöbern der Daten und freuen uns über jedes Feedback.\r\nWenn Sie neue Anwendungen entwickelt oder neue Erkenntnisse gewonnen haben, informieren Sie uns unter land@vorarlberg.at"
     },
-    "has_part": null,
-    "homepage": null,
     "id": "l8",
-    "is_open_data_presence": null,
     "is_part_of": "data-gv-at",
     "issued": "2026-02-12T08:23:26Z",
     "language": [
       {
-        "id": "de",
-        "label": "German",
+        "id": "DEU",
+        "label": "Deutsch",
         "resource": "http://publications.europa.eu/resource/authority/language/DEU"
       }
     ],
-    "license": null,
     "modified": "2026-02-12T08:23:26Z",
-    "organization_id": null,
-    "publisher": null,
-    "rights": null,
-    "spatial": null,
-    "spatial_resource": null,
-    "theme_taxonomy": null,
     "title": {
       "de": "Land Vorarlberg"
-    },
-    "visualisation_data": null,
-    "visualisation_selection": null
+    }
   },
   "catalog_record": {
+    "access_level": "public",
     "issued": "2025-12-19T08:43:29Z",
-    "modified": "2026-12-19T07:04:37Z"
+    "modified": "2026-12-26T07:03:37Z",
+    "publication_status": "published"
   },
   "categories": [
     {
@@ -86,21 +70,21 @@
       "type": "Organization"
     }
   ],
-  "country": null,
   "description": {
     "de": "Polygonshapefile der Pistenflächen der Vorarlberger Skigebiete auf Basis einer Winterorthofotoauswertung 2015  Wichtige Felder und Datentypen der Attributtabelle: Name, Typ, Typname, Länge   Datenquelle: pistenflaechen_2015.shp"
   },
   "distributions": [
     {
       "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:pistenflaechen_2015&outputFormat=gpkg"
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:pistenflaechen_2015&outputFormat=shape-zip"
       ],
       "format": {
-        "id": "GPKG",
-        "label": "GeoPackage",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/GPKG"
+        "id": "SHP",
+        "label": "Esri Shape",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/SHP"
       },
-      "id": "bfac0a0d-d6d2-454c-8e2e-a8eac707645f",
+      "id": "1f9dc82d-b5a1-41f3-a157-a81b5374e5d5",
+      "issued": "2026-12-26T07:03:1798265017",
       "language": [
         {
           "id": "DEU",
@@ -111,20 +95,22 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:03:1798265017",
       "title": {
-        "de": "GPKG-Download"
+        "de": "SHP-Download"
       }
     },
     {
       "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:pistenflaechen_2015&outputFormat=gpkg"
+        "https://vogis.cnv.at/geonetwork/srv/ger/catalog.search#/metadata/68397956-f7ff-4621-885e-433ebe1664d4"
       ],
       "format": {
-        "id": "WFS_SRVC",
-        "label": "WFS",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/WFS_SRVC"
+        "id": "HTML",
+        "label": "HTML",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/HTML"
       },
-      "id": "a85dd10c-4172-4e7b-bb1b-720ad6477902",
+      "id": "93931ac1-1d4f-4082-9267-d446f5f69887",
+      "issued": "2026-12-26T07:03:1798265017",
       "language": [
         {
           "id": "DEU",
@@ -135,8 +121,9 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:03:1798265017",
       "title": {
-        "de": "WFS-GetCapabilities"
+        "de": "Metadaten-Katalog"
       }
     },
     {
@@ -148,7 +135,8 @@
         "label": "JSON",
         "resource": "http://publications.europa.eu/resource/authority/file-type/JSON"
       },
-      "id": "a75cb04a-20b8-4c48-a2fd-8de45fb6f8a3",
+      "id": "bddb44b8-b612-4788-9e3a-6c417f9d7c53",
+      "issued": "2026-12-26T07:03:1798265017",
       "language": [
         {
           "id": "DEU",
@@ -159,20 +147,21 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:03:1798265017",
       "title": {
         "de": "JSON-Download"
       }
     },
     {
       "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:pistenflaechen_2015&outputFormat=shape-zip"
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:pistenflaechen_2015&outputFormat=gpkg"
       ],
       "format": {
-        "id": "SHP",
-        "label": "Esri Shape",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/SHP"
+        "id": "b0cc7932ec7ec5851fb32f9fc95ad8df",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/b0cc7932ec7ec5851fb32f9fc95ad8df"
       },
-      "id": "15b5d047-6eb3-42b5-a3bd-8ebd4ff965e0",
+      "id": "1980560e-ca12-48ea-9947-c968bc808b8e",
+      "issued": "2026-12-26T07:03:1798265017",
       "language": [
         {
           "id": "DEU",
@@ -183,20 +172,22 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:03:1798265017",
       "title": {
-        "de": "SHP-Download"
+        "de": "WFS-GetCapabilities"
       }
     },
     {
       "access_url": [
-        "https://vogis.cnv.at/geoserver/ows?version=1.3.0&service=WMS&request=GetMap&crs=EPSG:4326&bbox=47.14,9.52,47.59,10.13&width=1&height=1&layers=vogis:pistenflaechen_2015&styles=&format=application/vnd.google-earth.kml+xml"
+        "https://vogis.cnv.at/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&srsName=EPSG:31254&typeName=vogis:pistenflaechen_2015&outputFormat=gpkg"
       ],
       "format": {
-        "id": "KML",
-        "label": "KML",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/KML"
+        "id": "GPKG",
+        "label": "GeoPackage",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/GPKG"
       },
-      "id": "db195f74-84c8-483f-b9f2-c8eeb5db76bb",
+      "id": "a78cd7bb-0cb5-4b04-b6a0-07b9aafc39a3",
+      "issued": "2026-12-26T07:03:1798265017",
       "language": [
         {
           "id": "DEU",
@@ -207,8 +198,9 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:03:1798265017",
       "title": {
-        "de": "KML-Download"
+        "de": "GPKG-Download"
       }
     },
     {
@@ -220,7 +212,8 @@
         "label": "WMS",
         "resource": "http://publications.europa.eu/resource/authority/file-type/WMS_SRVC"
       },
-      "id": "2fd8423d-3f48-4c22-9caa-b61c5855471a",
+      "id": "54828995-3c33-4ecb-a058-99229c8a8262",
+      "issued": "2026-12-26T07:03:1798265017",
       "language": [
         {
           "id": "DEU",
@@ -231,6 +224,7 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:03:1798265017",
       "title": {
         "de": "WMS-GetCapabilities"
       }
@@ -244,7 +238,8 @@
         "label": "CSV",
         "resource": "http://publications.europa.eu/resource/authority/file-type/CSV"
       },
-      "id": "62e51e35-3ab0-47d5-bb92-bedad68eae75",
+      "id": "1cd0356a-2cf1-4264-928e-6e34bfe5981f",
+      "issued": "2026-12-26T07:03:1798265017",
       "language": [
         {
           "id": "DEU",
@@ -255,20 +250,22 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:03:1798265017",
       "title": {
         "de": "CSV-Download"
       }
     },
     {
       "access_url": [
-        "https://vogis.cnv.at/geonetwork/srv/ger/catalog.search#/metadata/68397956-f7ff-4621-885e-433ebe1664d4"
+        "https://vogis.cnv.at/geoserver/ows?version=1.3.0&service=WMS&request=GetMap&crs=EPSG:4326&bbox=47.14,9.52,47.59,10.13&width=1&height=1&layers=vogis:pistenflaechen_2015&styles=&format=application/vnd.google-earth.kml+xml"
       ],
       "format": {
-        "id": "HTML",
-        "label": "HTML",
-        "resource": "http://publications.europa.eu/resource/authority/file-type/HTML"
+        "id": "KML",
+        "label": "KML",
+        "resource": "http://publications.europa.eu/resource/authority/file-type/KML"
       },
-      "id": "9734aa27-6bf8-4e26-bff0-708fbdb9334a",
+      "id": "e2eb70b3-a6f7-478a-88a0-c626d88fc00f",
+      "issued": "2026-12-26T07:03:1798265017",
       "language": [
         {
           "id": "DEU",
@@ -279,35 +276,41 @@
       "license": {
         "resource": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "modified": "2026-12-26T07:03:1798265017",
       "title": {
-        "de": "Metadaten-Katalog"
+        "de": "KML-Download"
       }
     }
   ],
+  "distributions.issued": null,
+  "distributions.modified": null,
   "id": "04ef32db-d8f5-4810-ae68-2123ac3117ae",
   "identifier": [
     "04ef32db-d8f5-4810-ae68-2123ac3117ae"
   ],
+  "index": "dataset",
   "is_hvd": false,
+  "issued": "2026-12-26T07:03:1798265017",
   "keywords": [
-    {
-      "id": "verkehr",
-      "label": "verkehr",
-      "language": "de"
-    },
     {
       "id": "skipiste",
       "label": "skipiste",
       "language": "de"
+    },
+    {
+      "id": "verkehr",
+      "label": "verkehr",
+      "language": "de"
     }
   ],
+  "modified": "2026-12-26T07:03:1798265017",
   "publisher": {
     "name": "Land Vorarlberg",
     "type": "Organization"
   },
   "quality_meas": null,
   "resource": "https://www.data.gv.at/katalog/datasets/04ef32db-d8f5-4810-ae68-2123ac3117ae",
-  "spatial": [],
+  "spatial_resource": [],
   "title": {
     "de": "Darstellung der Pistenflächen der Vorarlberger Skigebiete mit Stand Winter 2014/15"
   },
