@@ -40,8 +40,10 @@ Ein GitHub-Actions-Workflow läuft täglich und
 3. löscht Dateien von Datensätzen, die aus dem Portal verschwunden sind,
 4. erfasst **alle Facetten** (`filters=dataset&limit=0`) als komprimierte Tages-Sicherung
    – Grundlage für beliebige spätere Visualisierungen,
-5. baut daraus die Daten fürs Dashboard und deployt die Seite auf GitHub Pages,
-6. committet den Tagesstand und setzt einen Datums-Tag `snapshot-YYYY-MM-DD`
+5. archiviert die [Anwendungen](https://www.data.gv.at/applications) des Portals, eine
+   JSON-Datei je Anwendung, **ohne Kontaktdaten der Einreichenden**,
+6. baut daraus die Daten fürs Dashboard und deployt die Seite auf GitHub Pages,
+7. committet den Tagesstand und setzt einen Datums-Tag `snapshot-YYYY-MM-DD`
    (an änderungslosen Tagen ein Keepalive-Commit, damit der Cron aktiv bleibt).
    Scheitert der Datensatz-Abruf, werden trotzdem die Facetten gesichert und die Seite
    aktualisiert; der Lauf wird dann rot markiert.
@@ -56,12 +58,15 @@ bewegt hat.
 ├── .github/workflows/daily-archive.yml   # täglicher Workflow (Cron + manuell)
 ├── dump_data_gv_at_perfile.py            # Volldump: 1 JSON-Datei je Datensatz
 ├── capture_facets.py                     # täglicher All-Facetten-Snapshot (Sicherung)
+├── capture_applications.py               # täglicher Abzug der Anwendungen
 ├── build_dashboard_data.py               # baut docs/data.json aus dem Facetten-Archiv
 ├── datasets/                             # das diffbare Archiv (vom Skript gepflegt)
 │   ├── _index.json                       # Anzahl Datensätze je Katalog
 │   └── <katalog>/<dataset-id>.json
+├── applications/<id>.json                # Anwendungen, 1 Datei je Eintrag
 ├── stats/                                # Facetten-Sicherung (alle Facetten, gzip)
 │   ├── facets/<datum>.json.gz
+│   ├── applications/<datum>.json.gz      # Anzahl gesamt, je Typ, Thema und Stelle
 │   └── facet-labels.json
 ├── docs/                                 # GitHub Pages
 │   ├── index.html                        # Dashboard

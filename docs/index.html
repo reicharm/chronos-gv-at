@@ -176,13 +176,17 @@
 
   <div class="grid">
     <aside class="rail">
+      <div class="field" id="kind-field" hidden>
+        <span class="name">Inhalt</span>
+        <div class="seg" id="seg-kind" role="group" aria-label="Inhalt">
+          <button data-v="datasets" aria-pressed="true">Datensätze</button>
+          <button data-v="apps"     aria-pressed="false">Anwendungen</button>
+        </div>
+      </div>
+
       <div class="field">
         <span class="name">Aspekt</span>
-        <div class="seg" id="seg-aspect" role="group" aria-label="Aspekt">
-          <button data-v="total"     aria-pressed="true">Gesamt</button>
-          <button data-v="catalog"   aria-pressed="false">Kataloge</button>
-          <button data-v="publisher" aria-pressed="false">Stellen</button>
-        </div>
+        <div class="seg" id="seg-aspect" role="group" aria-label="Aspekt"></div>
       </div>
 
       <div class="field">
@@ -246,7 +250,8 @@
     Datenquelle: Facetten der Piveau Search API von
     <a href="https://www.data.gv.at">data.gv.at</a>
     (<code>/api/hub/search/search?filters=dataset&amp;limit=0</code>), täglich erfasst.
-    Gezählt werden Metadaten-Datensätze, nicht die Nutzdaten. Teil des Projekts
+    Gezählt werden Metadaten-Datensätze, nicht die Nutzdaten, sowie die am Portal gelisteten
+    <a href="https://www.data.gv.at/applications">Anwendungen</a>. Teil des Projekts
     <strong>CHRONOS</strong>. <span id="foot-sample"></span>
   </footer>
 </div>
@@ -291,8 +296,18 @@ function synth(){
 
 // ---- State --------------------------------------------------------------
 let DATA=null;
-const state={aspect:"total",mode:"level",gran:"day",preset:"90",from:null,to:null,
-  selected:{catalog:new Set(),publisher:new Set()}};
+const ASPECTS={
+  total:        {kind:"datasets",btn:"Gesamt",  total:true,ro:"Bestand gesamt"},
+  catalog:      {kind:"datasets",btn:"Kataloge",ro:"Bestand gewählte Kataloge"},
+  publisher:    {kind:"datasets",btn:"Stellen", ro:"Bestand gewählte Stellen"},
+  app_total:    {kind:"apps",btn:"Gesamt", total:true,ro:"Anwendungen gesamt"},
+  app_type:     {kind:"apps",btn:"Typen",  multi:true,ro:"Anwendungen gewählte Typen"},
+  app_theme:    {kind:"apps",btn:"Themen", multi:true,ro:"Anwendungen gewählte Themen"},
+  app_publisher:{kind:"apps",btn:"Stellen",multi:true,ro:"Anwendungen mit Daten gewählter Stellen"}
+};
+const DIMS=Object.keys(ASPECTS).filter(a=>!ASPECTS[a].total);
+const state={kind:"datasets",aspect:"total",mode:"level",gran:"day",preset:"90",from:null,to:null,
+  selected:Object.fromEntries(DIMS.map(d=>[d,new Set()]))};
 let chart=null;
 
 const fmt=new Intl.NumberFormat("de-AT");
@@ -336,7 +351,7 @@ function label(i){
 
 // ---- Serienauswahl ------------------------------------------------------
 function seriesForAspect(){
-  if(state.aspect==="total")return[{id:"__total__",label:"Gesamt",raw:DATA.total}];
+  if(ASPECTS[state.aspect].total)return[{id:"__total__",label:"Gesamt",raw:DATA[state.aspect]}];
   const dim=state.aspect, sel=[...state.selected[dim]];
   return sel.map(id=>({id,label:(DATA.labels[dim]||{})[id]||id,raw:DATA[dim][id]||[]}));
 }
@@ -378,9 +393,10 @@ function compute(){
 function draw(){
   const {labels,series}=compute();
   const ctx=$("#chart");
+  // Einzelne Messpunkte (junge Zeitreihe) waeren als reine Linie unsichtbar
   const datasets=series.map(s=>({
     label:s.label,data:s.vals,borderColor:s.color,backgroundColor:s.color,
-    borderWidth:1.75,pointRadius:0,pointHoverRadius:3,tension:.25,spanGaps:true
+    borderWidth:1.75,pointRadius:s.vals.filter(v=>v!=null).length<3?3:0,pointHoverRadius:3,tension:.25,spanGaps:true
   }));
   const cfg={
     type:"line",
@@ -412,7 +428,7 @@ function draw(){
 
 function drawLegend(series){
   const box=$("#legend");
-  if(!series.length){box.innerHTML='<div class="empty">Keine Serie ausgewählt — links Kataloge oder Stellen wählen.</div>';return;}
+  if(!series.length){box.innerHTML='<div class="empty">Keine Serie ausgewählt — links in der Liste wählen.</div>';return;}
   const rows=series.map(s=>{
     const cur=latest(s.lvl);
     const first=s.lvl.find(v=>v!=null);
@@ -431,8 +447,9 @@ function drawLegend(series){
 }
 
 function drawReadout(series){
-  const lbl={total:"Bestand gesamt",catalog:"Bestand gewählte Kataloge",publisher:"Bestand gewählte Stellen"}[state.aspect];
-  $("#ro-lbl").textContent=lbl;
+  const asp=ASPECTS[state.aspect];
+  // Anwendungen koennen mehrere Typen/Themen/Stellen haben -> Summe zaehlt mehrfach
+  $("#ro-lbl").textContent=asp.ro+(asp.multi?" (Mehrfachzählung möglich)":"");
   let cur=0,base=0;
   for(const s of series){cur+=latest(s.lvl);const f=s.lvl.find(v=>v!=null);base+=(f||0);}
   $("#ro-val").textContent=series.length?fmt.format(cur):"—";
@@ -448,14 +465,14 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function buildPicker(){
   const dim=state.aspect;
   const field=$("#picker-field");
-  if(dim==="total"){field.hidden=true;return;}
+  if(ASPECTS[dim].total){field.hidden=true;return;}
   field.hidden=false;
-  $("#picker-name").textContent=(dim==="catalog"?"Kataloge":"Stellen")+" auswählen";
+  $("#picker-name").textContent=ASPECTS[dim].btn+" auswählen";
   renderList();
 }
 function renderList(){
   const dim=state.aspect;
-  if(dim==="total")return;
+  if(ASPECTS[dim].total)return;
   const q=$("#search").value.trim().toLowerCase();
   const labels=DATA.labels[dim]||{};
   const sel=state.selected[dim];
@@ -491,9 +508,17 @@ function segHandler(sel,key,after){
     state[key]=b.dataset.v; after&&after(); draw();
   });
 }
+function renderAspects(){
+  $("#seg-aspect").innerHTML=Object.entries(ASPECTS).filter(([,a])=>a.kind===state.kind)
+    .map(([k,a])=>`<button data-v="${k}" aria-pressed="${k===state.aspect}">${a.btn}</button>`).join("");
+}
 function initEvents(){
+  segHandler("#seg-kind","kind",()=>{
+    state.aspect=state.kind==="apps"?"app_total":"total";
+    $("#search").value="";renderAspects();buildPicker();
+  });
   segHandler("#seg-aspect","aspect",()=>{
-    if(state.aspect!=="total"&&state.selected[state.aspect].size===0)
+    if(!ASPECTS[state.aspect].total&&state.selected[state.aspect].size===0)
       topIds(state.aspect,8).forEach(id=>state.selected[state.aspect].add(id));
     buildPicker();
   });
@@ -541,8 +566,9 @@ async function boot(){
     $("#asof").insertAdjacentHTML("beforebegin",'<span class="sample-flag">Beispieldaten</span> ');
     $("#foot-sample").innerHTML="Aktuell werden <strong>synthetische Beispieldaten</strong> gezeigt, bis echte Tagesstände als <code>data.json</code> vorliegen.";
   }
-  topIds("catalog",8).forEach(id=>state.selected.catalog.add(id));
-  topIds("publisher",8).forEach(id=>state.selected.publisher.add(id));
+  DIMS.forEach(dim=>topIds(dim,8).forEach(id=>state.selected[dim].add(id)));
+  $("#kind-field").hidden=!DATA.app_total;
+  renderAspects();
   syncDateInputs();initEvents();buildPicker();draw();
 }
 boot();

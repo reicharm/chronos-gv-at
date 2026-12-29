@@ -1,0 +1,90 @@
+{
+  "access_level": [
+    "https://piveau.eu/ns/voc#public"
+  ],
+  "catalog_record": {
+    "access_level": "public",
+    "publication_status": "published"
+  },
+  "created": "2026-09-03T20:04:44.827138Z",
+  "description": {
+    "en": "The Austrian Legal Information System, RIS (Rechtsinformationssystem), is the central public repository of Austrian law and jurisprudence. It provides access to Austria's current and historical legal norms, including federal and state law, as well as to the jurisprudence of the country's most important courts and institutions, e.g. the Constitutional Court (VfGH), the Supreme Administrative Court (VwGH), the Federal Administrative Court (BVwG).\n\nThis wealth of information makes RIS an indispensable source for anyone working on the Austrian legal system. Although individual records are readily available through the official website, obtaining RIS data in bulk and analysing it beyond individual cases has generally required working directly with the API and transforming the returned JSON.\n\nThe R package {risAT} aims to lower this barrier. It wraps the RIS Open Government Data REST API and returns tidy data frames (one variable per column, one observation per row) with standardized English column names, while preserving the links and metadata needed to inspect the original RIS records. It can help legal scholars, legal professionals, journalists, and other R users assemble corpora for text analysis or calculate descriptive statistics for decisions matching specified criteria for questions that extend beyond a single record.\n\nThe package is still under development (0.1.0). It is neither affiliated with nor endorsed by RIS or any other institution."
+  },
+  "endpoint_url": [
+    "https://werk.statt.codes/posts/2026-06-30-risat-intro/",
+    "https://werkstattcodes.github.io/risAT/"
+  ],
+  "id": "1d2996fe-c1f8-4ac7-a48e-47bf5edaae61",
+  "index": "resource_applications",
+  "issued": "2026-12-23T22:54:34.111489606Z",
+  "modified": "2026-09-18T09:46:06.368Z",
+  "publication_status": [
+    "https://piveau.eu/ns/voc#Published"
+  ],
+  "publisher": [
+    "Bundeskanzleramt"
+  ],
+  "resources": [
+    {
+      "download_url": [
+        "https://www.data.gv.at/api/hub/store/data/bad76f83c18dd2b1be704e12?catalog=applications"
+      ],
+      "format": {
+        "id": "image/png",
+        "label": "image/png"
+      },
+      "title": [
+        "references.png"
+      ]
+    },
+    {
+      "download_url": [
+        "https://www.data.gv.at/api/hub/store/data/6db9a22a821e2f04929f0af2?catalog=applications"
+      ],
+      "format": {
+        "id": "image/png",
+        "label": "image/png"
+      },
+      "title": [
+        "fig-vfgh-echr-top-norms-1.png"
+      ]
+    },
+    {
+      "download_url": [
+        "https://www.data.gv.at/api/hub/store/data/0422c72627c2b7d0fabfef5e?catalog=applications"
+      ],
+      "format": {
+        "id": "image/png",
+        "label": "image/png"
+      },
+      "title": [
+        "logo.png"
+      ]
+    },
+    {
+      "download_url": [
+        "https://www.data.gv.at/api/hub/store/data/fcf03ac6802aa7e1beaf21e9?catalog=applications"
+      ],
+      "format": {
+        "id": "image/png",
+        "label": "image/png"
+      },
+      "title": [
+        "fig-vfgh-plot-year-1.png"
+      ]
+    }
+  ],
+  "serves_dataset": [
+    {
+      "resource": "https://www.data.gv.at/katalog/datasets/0fb9ae1a-92cb-4ab8-a589-470c16d4fe21"
+    }
+  ],
+  "themes": [
+    {
+      "resource": "file:///usr/verticles/GOVE"
+    }
+  ],
+  "title": {
+    "en": "risAT – An R package for the Austrian Legal Information System (RIS)"
+  }
+}

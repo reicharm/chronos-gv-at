@@ -1,0 +1,39 @@
+{
+  "access_level": [
+    "https://piveau.eu/ns/voc#public"
+  ],
+  "catalog_record": {
+    "access_level": "public",
+    "publication_status": "published"
+  },
+  "created": "2026-02-24T16:05:40.330Z",
+  "description": {
+    "de": "# Problem Statement and Scope\n\nIn Vienna, agreeing on a fair meeting place for two people starting from different areas is hard. Most apps optimize one traveler’s route, not the balance between travelers. We focus on public transport and walking within the city and propose meeting points that keep travel times comparable.\n\nIn scope: Vienna public transport + walking; two travelers (extensible later); fairness modes minimax (shortest worst case) and minsum (smallest total).\nOut of scope: private car/bike routing, fare rules, venue booking, indoor navigation, >2 travelers.\n\n# Solution\n\nA Python-based service models the city as a time‑weighted graph: nodes are stops/places; edges are connections with estimated travel times from schedules and live updates. From two origins we compute travel times to candidate meeting points, score them by minimax/minsum, and apply simple secondary criteria e.g. fewer transfers, less walking, basic accessibility. Results are shown on a small web map with clear summaries."
+  },
+  "endpoint_url": [
+    "https://github.com/lukashartl/2025w_192161_mogda"
+  ],
+  "id": "6a981ac9-ac2b-43d1-abf9-8b2d4c23ff60",
+  "index": "resource_applications",
+  "issued": "2026-12-23T22:58:07.498690247Z",
+  "modified": "2026-03-05T12:18:30.476Z",
+  "publication_status": [
+    "https://piveau.eu/ns/voc#Published"
+  ],
+  "publisher": [
+    "Stadt Wien"
+  ],
+  "serves_dataset": [
+    {
+      "resource": "https://www.data.gv.at/katalog/datasets/cfba4373-a654-3e0b-80f8-348738169f95"
+    }
+  ],
+  "themes": [
+    {
+      "resource": "file:///usr/verticles/TRAN"
+    }
+  ],
+  "title": {
+    "de": "Joint Way Path Finding (JWPF)"
+  }
+}

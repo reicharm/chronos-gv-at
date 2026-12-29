@@ -62,6 +62,14 @@ jobs:
       - name: Capture facet snapshot (all facets)
         run: python capture_facets.py
 
+      - name: Capture applications
+        id: apps
+        # Eigenstaendig: ein Fehler hier darf Datensaetze und Facetten nicht aufhalten.
+        # Das Skript schreibt erst nach vollstaendigem Abruf.
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python capture_applications.py
+
       - name: Build dashboard data
         run: python build_dashboard_data.py
 
@@ -142,8 +150,14 @@ jobs:
         id: deploy
         uses: actions/deploy-pages@v4
 
+      - name: Report applications failure
+        if: steps.apps.outcome == 'failure'
+        run: |
+          echo "::error title=CHRONOS Anwendungen::Anwendungen konnten nicht erfasst werden (alles andere wurde aktualisiert)."
+          exit 1
+
       - name: Report dump failure
-        if: steps.dump.outcome == 'failure'
+        if: always() && steps.dump.outcome == 'failure'
         run: |
           echo "::error title=CHRONOS Dump::Datensatz-Dump fehlgeschlagen (Facetten und Pages wurden aktualisiert)."
           exit 1

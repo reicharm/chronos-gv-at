@@ -16,17 +16,18 @@ plus statisches Dashboard zur Entwicklung der Datenbestände. Läuft vollständi
 
 - `datasets/` enthält rund 77.500 JSON-Dateien (Stand 12/2026). Suchen auf einzelne Kataloge
   oder die Dateien im Root eingrenzen.
-- `datasets/` und `stats/` werden vom Workflow gepflegt, nicht von Hand ändern.
+- `datasets/`, `applications/` und `stats/` werden vom Workflow gepflegt, nicht von Hand ändern.
 - Der Workflow committet täglich auf `main`. Vor dem Pushen den Remote-Stand holen.
 
 ## Aufbau
 
 ```
-.github/workflows/daily-archive.yml   Dump → Facetten → Build → Commit → Tag → Pages
+.github/workflows/daily-archive.yml   Dump → Facetten → Anwendungen → Build → Commit → Tag → Pages
 .github/workflows/pages.yml           nur Pages-Deploy (manuell oder Push auf docs/**, build_dashboard_data.py)
 dump_data_gv_at_perfile.py            1 JSON je Datensatz: datasets/<katalog>/<id>.json
 dump_data_gv_at_singlefile.py         ursprüngliches Skript (alles in eine Datei), nicht im Workflow
 capture_facets.py                     alle Facetten → stats/facets/<YYYY-MM-DD>.json.gz
+capture_applications.py               Anwendungen → applications/<id>.json, stats/applications/<YYYY-MM-DD>.json.gz
 build_dashboard_data.py               stats/ → docs/data.json
 docs/                                 index.html, about.html, Logo-Mark, Social-Bilder
 docs/data.json                        nur gebaut und deployt, nicht committet (.gitignore)
@@ -60,6 +61,15 @@ Endpunkt: `https://www.data.gv.at/api/hub/search/search`
   gegen die ID-Liste.
 - SSL und Proxy per Env: `REQUESTS_CA_BUNDLE`, `DUMP_INSECURE=1`, `DUMP_PROXY`.
 
+**Anwendungen (`capture_applications.py`)**
+- Abruf: `?filters=resource&resource=applications&sort=id+asc`, eine Seite mit 1000 reicht derzeit.
+- Selbst auszählen: Die Facetten der API sind für Anwendungen bei 50 Einträgen gekappt.
+- Kontaktdaten der Einreichenden (`contact_point`, `creator_user_id`) nie archivieren,
+  E-Mail-Adressen in Texten werden ersetzt. Das Repo ist öffentlich, die Historie dauerhaft.
+- Erst vollständig laden, dann schreiben. Unter 50 % des bisherigen Bestands: Abbruch.
+- Typ, Thema und Stelle sind Mehrfachwerte, Summen darüber zählen Anwendungen mehrfach.
+- Zeitreihe ab 2026-12-29. Dashboard-Serien: `app_total`, `app_type`, `app_theme`, `app_publisher`.
+
 **Workflow `daily-archive.yml`**
 - Cron `17 3 * * *` (UTC). Manueller Start mit Auswahl des Modus.
 - Scheitert der Dump, werden halbfertige Änderungen in `datasets/` verworfen; Facetten, Commit
@@ -88,7 +98,6 @@ sich nicht nachträglich abrufen.
 
 ## Offen
 
-- [ ] `about.html` beschreibt noch den Abruf per Scroll, richtig ist der Delta-Modus.
 - [ ] README: Hinweis auf GoatCounter ergänzen.
 - [ ] Tagesdiffs auf Rauschfelder prüfen, ggf. `IGNORE_KEYS` füllen.
 - [ ] Optional: `categories` und `format` als Dimensionen im Dashboard.

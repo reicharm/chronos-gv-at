@@ -1,0 +1,65 @@
+{
+  "access_level": [
+    "https://piveau.eu/ns/voc#public"
+  ],
+  "catalog_record": {
+    "access_level": "public",
+    "publication_status": "published"
+  },
+  "created": "2026-10-05T12:15:46.297779Z",
+  "description": {
+    "de": "TrailShare ist eine Wander-App für Android und iOS mit einer Website. Für das Gelände verwenden wir das europäische Geländemodell von Sonny (\"Digital LiDAR Terrain Models of Europe, 1 arcsecond, Version 25\", https://sonny.4lima.de, CC BY 4.0). Es enthält die Geländemodelle der österreichischen Bundesländer, darunter das Digitale Geländemodell (DGM) als 10m-Raster Oberösterreich und das Geländemodell Raster Wien. Sonny hat sie auf eine Auflösung von einer Bogensekunde umgerechnet; wir schneiden sie in Höhenkacheln und runden die Höhen auf ganze Meter.\n\n- **App:** Der **Peak Finder** zeigt, welche Gipfel man von einem Standort aus sieht, und zeichnet das Panorama; die **Offline-Karten** speichern das Gelände auf dem Telefon. Beide stellen wir auf das Modell von Sonny um, schrittweise: zuerst in unserem Team, danach für die Nutzerinnen und Nutzer. Die App gibt es auf Deutsch, Italienisch, Englisch und Französisch.\n- **Höhenkacheln:** öffentlich abrufbar unter https://tiles.trailshare.app/sonny-app-4/{z}/{x}/{y}.png , unter CC BY 4.0; Quellenangaben in https://tiles.trailshare.app/sonny-app-4/ATTRIBUTION.txt .\n- **Karte \"Mappa TrailShare\":** eine Wanderkarte, die wir selbst zeichnen. Wege, Gewässer, Orte und Namen stammen aus OpenStreetMap; das Relief berechnen wir aus unseren Höhenkacheln: Wir rechnen sie noch einmal um und zeichnen sie als Schummerung und als Höhenlinien alle 25 m und alle 200 m, mit Höhenangaben. Die Kartenkacheln stellen wir öffentlich auf unserem Kachelserver https://mappa.trailshare.app bereit (dort gibt es nur die Kacheln, keine Webseite); Quellen und Methode (auf Italienisch, mit einer englischen Zusammenfassung): https://trailshare.app/dati/mappa/LEGGIMI.txt . Stand Oktober 2026 ist die Karte in Erprobung und in der App nur für unser Team sichtbar; ihre Kacheln decken ein Testgebiet in Norditalien ab. Geplant ist die Erweiterung auf den Alpenraum; dann enthalten die Kacheln auch Daten aus Oberösterreich und Wien. Nach der Erprobung soll die Karte allen Nutzerinnen und Nutzern der App kostenlos zur Verfügung stehen.\n- **Website:** berechnete Panoramen von Berghütten (https://trailshare.app/rifugi). Für einige Hütten im Nordosten Italiens liest die Berechnung auch Höhenkacheln mit oberösterreichischem Gebiet. Die Seiten sind auf Italienisch."
+  },
+  "endpoint_url": [
+    "https://trailshare.app/dati/mappa/LEGGIMI.txt",
+    "https://trailshare.app/rifugi/regione/friuli-venezia-giulia",
+    "https://play.google.com/store/apps/details?id=com.trailshare.app",
+    "https://trailshare.app/rifugi",
+    "https://apps.apple.com/app/trailshare/id6751456265"
+  ],
+  "id": "acad3c1a-31cd-4751-b780-222f836fffec",
+  "index": "resource_applications",
+  "issued": "2026-12-23T23:01:16.244212588Z",
+  "modified": "2026-11-05T09:33:29.616Z",
+  "publication_status": [
+    "https://piveau.eu/ns/voc#Published"
+  ],
+  "publisher": [
+    "Stadt Wien",
+    "Land Oberösterreich"
+  ],
+  "resources": [
+    {
+      "download_url": [
+        "https://www.data.gv.at/api/hub/store/data/cb003d2210d04326d987f541?catalog=applications"
+      ],
+      "format": {
+        "id": "image/png",
+        "label": "image/png"
+      },
+      "title": [
+        "trailshare1.png"
+      ]
+    }
+  ],
+  "serves_dataset": [
+    {
+      "resource": "https://www.data.gv.at/katalog/datasets/c37b02d1-501f-4001-8f67-891094a4cb7b"
+    },
+    {
+      "resource": "https://www.data.gv.at/katalog/datasets/1eda4b16-05e3-43c3-b5b0-ef8276df0701"
+    }
+  ],
+  "themes": [
+    {
+      "id": "REGI",
+      "label": {
+        "en": "Regions and cities"
+      },
+      "resource": "http://publications.europa.eu/resource/authority/data-theme/REGI"
+    }
+  ],
+  "title": {
+    "de": "TrailShare – Wander-App mit Gipfelerkennung, Hüttenpanoramen und eigener Wanderkarte"
+  }
+}

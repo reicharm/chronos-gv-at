@@ -141,11 +141,13 @@
   <p>Ein GitHub-Actions-Workflow läuft täglich und</p>
   <ol>
     <li>lädt alle Datensätze über die <strong>Piveau Search API</strong> von data.gv.at
-      (<code>/api/hub/search/search</code>) via Scroll vollständig herunter,</li>
+      (<code>/api/hub/search/search</code>) (täglich nur Neues und Geändertes),</li>
     <li>legt <strong>eine JSON-Datei pro Datensatz</strong> ab, gruppiert in <strong>Unterordner je Katalog</strong>,</li>
     <li>schreibt Dateien nur bei tatsächlich geändertem Inhalt (deterministisches JSON → saubere, minimale Diffs),</li>
     <li>löscht Dateien von Datensätzen, die aus dem Portal verschwunden sind,</li>
     <li>erfasst zusätzlich <strong>alle Facetten</strong> als komprimierte Tages-Sicherung — Grundlage für beliebige spätere Visualisierungen,</li>
+    <li>archiviert die <a href="https://www.data.gv.at/applications">Anwendungen</a> des Portals
+      (ohne Kontaktdaten der Einreichenden),</li>
     <li>baut daraus die Dashboard-Daten und deployt die Seite auf <strong>GitHub Pages</strong>,</li>
     <li>committet den Tagesstand und setzt einen Datums-Tag <code>snapshot-YYYY-MM-DD</code> (an änderungslosen Tagen ein Keepalive-Commit).</li>
   </ol>
@@ -156,12 +158,15 @@
 ├── .github/workflows/daily-archive.yml   # täglicher Workflow
 ├── dump_data_gv_at_perfile.py            # Volldump, 1 Datei je Datensatz
 ├── capture_facets.py                     # täglicher All-Facetten-Snapshot
+├── capture_applications.py               # täglicher Abzug der Anwendungen
 ├── build_dashboard_data.py               # baut docs/data.json
 ├── datasets/                             # das diffbare Archiv
 │   ├── &lt;katalog&gt;/&lt;dataset-id&gt;.json
 │   └── _index.json                       # Anzahl je Katalog
+├── applications/                         # Anwendungen, 1 Datei je Eintrag
 ├── stats/                                # Facetten-Sicherung
 │   ├── facets/&lt;datum&gt;.json.gz
+│   ├── applications/&lt;datum&gt;.json.gz
 │   └── facet-labels.json
 ├── docs/                                 # GitHub Pages
 │   ├── index.html                        # Dashboard
